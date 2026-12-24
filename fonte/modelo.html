@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<title>sheviii2k | Live, salve, vídeos e redes</title>
+<meta name="description" content="Assista à live, mande um salve e encontre os vídeos e as redes do sheviii2k.">
+<link rel="icon" type="image/png" href="{{img:icone}}">
+<style>
+@font-face{font-family:Titulo;src:url({{fonte:disp-i}}) format("woff2");font-weight:100 900;font-style:italic}
+@font-face{font-family:Texto;src:url({{fonte:texto}}) format("woff2");font-weight:100 900}
+:root{
+  --fundo:#0b0b0d;--sup:#17171a;--sup2:#2a2a2f;--linha:rgba(244,243,240,.16);
+  --texto:#f4f3f0;--texto2:#c0bfbc;--texto3:#97969a;--acento:#d0131f;--acento-alto:#e32632;
+  --inline:8px;--tight:12px;--stack:16px;--group:clamp(24px,1.333rem + .741vw,32px);
+  --gutter:clamp(24px,.667rem + 3.704vw,64px);--container:1216px;--grid-gap:clamp(16px,.667rem + 1.481vw,32px);
+  --corte:12px;
+  --chanfro:polygon(var(--corte) 0,100% 0,100% calc(100% - var(--corte)),calc(100% - var(--corte)) 100%,0 100%,0 var(--corte));
+  --t-nome:clamp(5.75rem,28.5vw,12.5rem);--t-titulo:clamp(2.25rem,2rem + 1vw,2.75rem);--t-num:1.75rem;--t-corpo:1.0625rem;--t-menor:.9375rem;
+  --tabs-dur:250ms;--tabs-ease:cubic-bezier(.22,1,.36,1);
+  --stagger-dur:500ms;--stagger-distance:12px;--stagger-stagger:40ms;--stagger-blur:3px;--stagger-ease:cubic-bezier(.22,1,.36,1);
+  --quique:cubic-bezier(.34,1.36,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fundo);color-scheme:dark;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{font:400 var(--t-corpo)/1.5 Texto,system-ui,sans-serif;color:var(--texto);overflow-x:hidden}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+svg{display:block;width:20px;height:20px;flex:none}
+::selection{background:var(--acento);color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,.num,.rotulo{font-family:Titulo,Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase}
+h2{font-size:var(--t-titulo);line-height:.95;text-wrap:balance}
+p{text-wrap:pretty}
+.apoio{color:var(--texto2)}
+.miudo{font-size:var(--t-menor);color:var(--texto3)}
+.num{font-variant-numeric:tabular-nums}
+
+/* CENA */
+.tela{position:relative;isolation:isolate;overflow:hidden}
+.arena{position:absolute;inset:0 0 auto;height:min(720px,86svh);z-index:-2;overflow:hidden}
+.arena img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:var(--foco,50%) 50%;opacity:0;transition:opacity 500ms ease-in-out}
+.arena img.ativa{opacity:1}
+.arena [data-cena=live]{--foco:14%}.arena [data-cena=salve]{--foco:24%}.arena [data-cena=videos]{--foco:30%}
+.arena::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fundo) 9%,rgba(11,11,13,.12) 62%,rgba(11,11,13,.62))}
+.topo{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:var(--stack);max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:12px var(--gutter)}
+.vivo{display:flex;align-items:center;gap:var(--inline);min-height:44px;font-weight:600}
+.vivo i{width:9px;height:9px;border-radius:50%;background:var(--acento-alto)}
+.icones{display:flex;margin-right:-12px}
+.icones a{width:44px;height:44px;display:grid;place-items:center;transition:color var(--tabs-dur) var(--tabs-ease)}
+.icones a:hover{color:var(--texto2)}
+
+/* PERSONAGEM */
+.palco{position:relative;height:calc(var(--larg)*.86 + 136px);margin-top:-36px;pointer-events:none}
+.palco{--larg:min(104vw,480px)}
+.personagem{position:absolute;inset:0}
+/* sombra na frente dele: o corpo continua opaco e escurece até o fundo da página */
+.palco::after{content:"";position:absolute;inset:calc(var(--larg)*.8) 0 auto;height:calc(var(--larg)*.4217 + 192px);background:linear-gradient(transparent,rgba(11,11,13,.72) calc((100% - 182px)*.6),var(--fundo) calc(100% - 186px))}
+.personagem img{position:absolute;top:22px;left:50%;width:var(--larg);transform:translateX(-50%);opacity:0;visibility:hidden}
+.personagem img.ativa{opacity:1;visibility:visible;animation:entra 500ms var(--tabs-ease)}
+.personagem.veste img.ativa{animation:veste 350ms ease-out}
+@keyframes entra{from{transform:translateX(calc(-50% + 56px));filter:brightness(1.6)}to{transform:translateX(-50%);filter:none}}
+@keyframes veste{from{filter:brightness(1.45)}to{filter:none}}
+
+/* EQUIPAMENTO */
+.equipa{position:absolute;z-index:3;top:76px;right:var(--gutter);display:grid;gap:10px}
+.equipa button{position:relative;width:56px;height:56px;display:grid;place-items:center;clip-path:var(--chanfro);--corte:9px;background:#77777e;transition:background-color var(--tabs-dur) var(--tabs-ease)}
+.equipa button::before{content:"";position:absolute;inset:1px;clip-path:var(--chanfro);background:rgba(18,18,21,.94)}
+.equipa button[aria-pressed=true]{background:var(--acento-alto)}
+.equipa button[aria-pressed=true]::before{inset:2px}
+.equipa img{position:relative;max-width:46px;max-height:44px;transition:filter var(--tabs-dur) var(--tabs-ease),opacity var(--tabs-dur),transform var(--tabs-dur) var(--quique)}
+.equipa button[aria-pressed=false] img{filter:grayscale(1);opacity:.45;transform:scale(.88)}
+.equipa button:hover img{opacity:1}
+.equipa button:focus-visible{outline-offset:-5px}
+
+.corpo{position:relative;padding-inline:var(--gutter);max-width:calc(var(--container) + 2*var(--gutter));margin:auto}
+.nome{margin-top:-112px;position:relative;z-index:2;text-align:center}
+h1{font-size:var(--t-nome);line-height:.76;letter-spacing:-.02em;margin-inline:-8px;white-space:nowrap}
+.nome p{margin-top:20px;text-wrap:balance}
+
+/* SELEÇÃO */
+.t-tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:44px;z-index:2}
+.t-tabs-pill{position:absolute;left:0;top:0;clip-path:var(--chanfro);--corte:14px;background:var(--acento-alto);transition:transform var(--tabs-dur) var(--tabs-ease),width var(--tabs-dur) var(--tabs-ease),height var(--tabs-dur) var(--tabs-ease);will-change:transform;pointer-events:none}
+.t-tab{position:relative;aspect-ratio:5/6;color:var(--texto2);transition:color var(--tabs-dur) var(--tabs-ease)}
+.t-tab .placa{position:absolute;inset:0;clip-path:var(--chanfro);background:#5b5b61}
+.t-tab .placa::before{content:"";position:absolute;inset:1px;clip-path:var(--chanfro);background:#141417}
+.t-tab .placa img{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:cover;clip-path:var(--chanfro);filter:grayscale(.7) brightness(.55);transition:filter var(--tabs-dur) var(--tabs-ease)}
+.t-tab[aria-selected=true] .placa img{filter:none;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}
+.t-tab .rosto{position:absolute;left:0;right:0;bottom:1px;height:118%;clip-path:polygon(-6% -12%,106% -12%,106% 60%,100% 60%,100% calc(100% - var(--corte)),calc(100% - var(--corte)) 100%,0 100%,0 60%,-6% 60%)}
+.t-tab .rosto img{opacity:0;position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);filter:grayscale(1) brightness(.62);transform-origin:50% 100%;transition:filter var(--tabs-dur) var(--tabs-ease),transform var(--tabs-dur) var(--tabs-ease)}
+.t-tab .rosto::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(11,11,13,.94) 78%)}
+.t-tab .rotulo{position:absolute;inset:auto 0 7px;text-align:center;font-size:1.25rem;line-height:1}
+.t-tab .rosto img.ativa{opacity:1}
+.t-tab:hover .rosto img{filter:grayscale(.3) brightness(.9)}
+.t-tab[aria-selected=true]{color:#fff}
+.t-tab[aria-selected=true] .placa{background:transparent}
+.t-tab[aria-selected=true] .placa::before{inset:2px}
+.t-tab[aria-selected=true] .rosto img{filter:none;transform:translateX(-50%) scale(1.06)}
+
+/* PAINEL */
+.painel{margin-top:32px;display:grid;gap:var(--group)}
+.cab{display:grid;gap:12px}
+.t-stagger-line{opacity:0;transform:translateY(var(--stagger-distance));filter:blur(var(--stagger-blur));transition:opacity var(--stagger-dur) var(--stagger-ease),transform var(--stagger-dur) var(--stagger-ease),filter var(--stagger-dur) var(--stagger-ease)}
+.t-stagger-line--2{transition-delay:var(--stagger-stagger)}
+.t-stagger-line--3{transition-delay:calc(var(--stagger-stagger)*2)}
+.t-stagger-line--4{transition-delay:calc(var(--stagger-stagger)*3)}
+.t-stagger.is-shown .t-stagger-line{opacity:1;transform:none;filter:none}
+.acoes{display:grid;gap:var(--tight)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;font-weight:650;clip-path:var(--chanfro);transition:background-color var(--tabs-dur) var(--tabs-ease),transform 150ms var(--tabs-ease)}
+.botao:active{transform:scale(.97)}
+.botao:focus-visible,.t-tab:focus-visible{outline-offset:-5px}
+.cheio{background:var(--acento);color:#fff}.cheio:hover{background:var(--acento-alto)}
+.leve{background:var(--sup2)}.leve:hover{background:#3a3a41}
+.botao[aria-disabled=true]{background:var(--sup2);color:var(--texto3);pointer-events:none}
+.meta{display:grid;gap:10px}
+.linha{display:flex;align-items:baseline;justify-content:space-between;gap:var(--stack)}
+.meta .num{font-size:var(--t-num);line-height:1}
+.vida{height:18px;transform:skewX(-18deg);margin-inline:3px;border:1px solid #6b6b72;padding:3px}
+.vida b{display:block;height:100%;width:44.7%;background:var(--acento-alto);transform-origin:0 50%;transform:scaleX(0);transition:transform 900ms var(--tabs-ease) 200ms}
+.is-shown .vida b{transform:none}
+
+/* MENU DE COMPRA */
+.compra{display:grid;border-top:1px solid var(--linha)}
+.compra button{position:relative;display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:var(--stack);min-height:62px;padding:6px 16px 6px 8px;text-align:left;border-bottom:1px solid var(--linha);transition:background-color var(--tabs-dur) var(--tabs-ease)}
+.compra button::before{content:"";position:absolute;inset:-1px auto -1px 0;width:3px;background:var(--acento-alto);transform:scaleY(0);transition:transform var(--tabs-dur) var(--tabs-ease)}
+.compra button:hover{background:rgba(42,42,47,.6)}
+.compra button[aria-checked=true]{background:var(--sup2)}
+.compra button[aria-checked=true]::before{transform:none}
+.compra img{justify-self:center;max-width:56px;height:46px;object-fit:contain;transition:transform var(--tabs-dur) var(--quique)}
+.compra button[aria-checked=true] img{transform:scale(1.12) rotate(-4deg)}
+.compra b{font-weight:600}
+.compra .num{font-size:1.375rem;line-height:1}
+.compra button:focus-visible,.valores button:focus-visible{outline-offset:-3px}
+.valores{display:flex;gap:6px}
+.valores button{flex:1 1 auto;padding-inline:4px;white-space:nowrap;font-size:var(--t-menor);min-height:46px;clip-path:var(--chanfro);--corte:8px;background:var(--sup2);font-weight:600;font-variant-numeric:tabular-nums;transition:background-color var(--tabs-dur) var(--tabs-ease)}
+.valores button:hover{background:#3a3a41}
+.valores button[aria-checked=true]{background:var(--texto);color:var(--fundo)}
+.fecha .botao{width:100%}
+.pedido{display:grid;gap:var(--tight)}
+.celas{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--linha)}
+.celas a{display:flex;align-items:center;gap:var(--tight);min-height:64px;padding-block:12px;border-bottom:1px solid var(--linha);transition:background-color var(--tabs-dur) var(--tabs-ease)}
+.celas li:nth-child(even) a{padding-left:16px;border-left:1px solid var(--linha)}
+.celas a:hover{background:var(--sup)}
+.celas b{display:block;font-weight:600;line-height:1.3}
+.celas .miudo{display:block;line-height:1.3}
+
+/* VÍDEOS */
+.videos{display:grid;border-top:1px solid var(--linha)}
+.videos a{display:grid;grid-template-columns:136px 1fr;gap:var(--stack);align-items:center;padding-block:14px;border-bottom:1px solid var(--linha)}
+.capa{position:relative;overflow:hidden;clip-path:var(--chanfro);--corte:10px;aspect-ratio:16/9}
+.capa img{width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--tabs-ease)}
+.videos a:hover .capa img{transform:scale(1.06)}
+.videos .miudo{display:block;margin-bottom:2px}
+.videos b{font-weight:600;line-height:1.3;text-wrap:pretty}
+.videos a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+footer{margin-top:64px;border-top:1px solid var(--linha)}
+footer p{max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:24px var(--gutter) calc(32px + env(safe-area-inset-bottom));text-align:center;text-wrap:balance}
+
+@media(max-width:359px){.celas a{gap:8px}.videos a{grid-template-columns:112px 1fr}}
+@media(min-width:600px) and (max-width:1023.98px){
+  .corpo{max-width:688px}.palco{--larg:540px;height:calc(var(--larg)*.86 + 174px)}
+  h1{font-size:12rem}.nome{margin-top:-150px}
+  .acoes{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1024px){
+  .tela{min-height:100svh;display:flex;flex-direction:column}
+  .arena{height:100%}
+  .arena img{object-position:50% 60%}
+  .arena::after{background:linear-gradient(to right,var(--fundo) 6%,rgba(11,11,13,.84) 34%,rgba(11,11,13,.1) 62%,rgba(11,11,13,.5)),linear-gradient(to top,var(--fundo),transparent 34%)}
+  .topo{width:100%;margin-block:0;padding-block:18px}
+  .palco{position:absolute;inset:0 0 auto;height:100svh;margin:0;z-index:-1}
+  .palco::after{inset:62% 0 0;height:auto;background:linear-gradient(transparent,var(--fundo) 94%)}
+  .personagem img{top:auto;bottom:0;left:63%;width:auto;height:min(92%,880px)}
+  .corpo{flex:1;width:100%;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--grid-gap);align-content:start;padding-block:clamp(8px,3svh,32px) 32px}
+  .nome{grid-column:1/8;grid-row:1;margin:0;text-align:left}
+  h1{font-size:clamp(9rem,14vw,12.5rem);margin-inline:0}
+  .t-tabs{grid-column:11/13;grid-row:1/3;grid-template-columns:1fr;gap:28px;align-self:start;margin-top:32px!important;justify-self:end;margin:0;width:min(144px,20svh)}
+  .t-tab{aspect-ratio:auto;height:min(144px,16.5svh)}
+  .t-tab .rotulo{font-size:1.375rem}
+  .paineis{grid-column:1/5;grid-row:2;min-height:436px}
+  .celas a{min-height:56px;padding-block:8px}.compra button{min-height:54px;padding-block:3px}.compra img{height:42px}
+  .equipa{top:calc(100svh - 108px);right:auto;left:63%;transform:translateX(-50%);grid-auto-flow:column}.equipa button{width:68px;height:68px}.equipa img{max-width:54px;max-height:46px}
+  .painel{margin-top:32px;gap:24px}
+  .acoes{grid-template-columns:auto auto;justify-content:start}
+  footer{margin-top:0}footer p{text-align:left}
+}
+@media(min-width:1024px) and (max-height:800px){h1{font-size:8.5rem}.painel{margin-top:24px;gap:18px}.compra button{min-height:46px}.compra img{height:36px}.valores button{min-height:42px}.equipa{top:calc(100svh - 76px)}.equipa button{width:56px;height:56px}.nome p{margin-top:14px}.t-tabs{gap:24px;margin-top:20px!important}.botao{min-height:46px;padding-block:8px}}
+@media(min-width:1024px) and (max-width:1199.98px){.personagem img,.equipa{left:59%}.acoes{display:grid;grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="tela">
+  <div class="arena" data-prof="10">{{cenas}}</div>
+  <header class="topo">
+    <a target="_blank" rel="noopener" class="vivo" href="https://kick.com/sheviii2k"><i></i>Ao vivo na Kick</a>
+    <nav class="icones" aria-label="Redes principais">
+      <a target="_blank" rel="noopener" href="https://instagram.com/sheviii2k" aria-label="Instagram">{{si:instagram}}</a>
+      <a target="_blank" rel="noopener" href="https://youtube.com/@sheviii2k" aria-label="YouTube">{{si:youtube}}</a>
+      <a target="_blank" rel="noopener" href="https://discord.gg/XUfV6pFj4y" aria-label="Discord">{{si:discord}}</a>
+    </nav>
+  </header>
+  <div class="palco"><div class="personagem" data-prof="-14" role="img" aria-label="Personagem 3D do sheviii2k, com o braço direito fechado de tatuagem">{{poses}}</div></div>
+  <div class="equipa" role="group" aria-label="Visual do personagem">
+    <button data-peca="c" aria-pressed="true" aria-label="Chapéu" title="Chapéu"><img src="{{img:chapeu}}" alt=""></button>
+    <button data-peca="o" aria-pressed="true" aria-label="Óculos" title="Óculos"><img src="{{img:oculos}}" alt=""></button>
+  </div>
+  <div class="corpo">
+    <div class="nome"><h1>Sheviii2k</h1><p class="apoio">Apenas um sonhador, vivendo um sonho</p></div>
+    <div class="t-tabs" role="tablist" aria-label="Escolha o que ver">
+      <span class="t-tabs-pill" aria-hidden="true"></span>
+      {{aba:live|Live}}{{aba:salve|Salve}}{{aba:videos|Vídeos}}{{aba:redes|Redes}}
+    </div>
+    <div class="paineis">
+      <section class="painel t-stagger" id="p-live" role="tabpanel" aria-labelledby="t-live">
+        <div class="cab t-stagger-line"><h2>Natal dos BR na Tailândia</h2><p class="apoio">Dia 10 da Mundothon, ao vivo agora na Kick</p></div>
+        <div class="acoes t-stagger-line t-stagger-line--2"><a target="_blank" rel="noopener" class="botao cheio" href="https://kick.com/sheviii2k">{{si:kick}}Assistir na Kick</a><a target="_blank" rel="noopener" class="botao leve" href="https://kick.com/sheviii2k/videos">Lives gravadas</a></div>
+        <div class="meta t-stagger-line t-stagger-line--3"><div class="linha"><span>Meta da live</span><span class="num">R$ 2.233,93</span></div><div class="vida" role="img" aria-label="44% da meta de R$ 5.000"><b></b></div><div class="linha miudo"><span>44% completa</span><span>R$ 5.000</span></div></div>
+      </section>
+      <section class="painel t-stagger" id="p-salve" role="tabpanel" aria-labelledby="t-salve" hidden>
+        <div class="cab t-stagger-line"><h2>Apareça na live</h2></div>
+        <div class="compra t-stagger-line t-stagger-line--2" role="radiogroup" aria-label="O que mandar"><button role="radio" aria-checked="true" data-item="mensagem"><img src="{{img:megafone}}" alt=""><b>Mensagem</b><span class="num">R$ 20</span></button><button role="radio" aria-checked="false" data-item="video"><img src="{{img:tv}}" alt=""><b>Vídeo</b><span class="num">R$ 2</span></button><button role="radio" aria-checked="false" data-item="musica"><img src="{{img:radio}}" alt=""><b>Música</b><span class="num">R$ 3</span></button><button role="radio" aria-checked="false" data-item="susto"><img src="{{img:susto}}" alt=""><b>Susto</b><span class="num">R$ 5</span></button><button role="radio" aria-checked="false" data-item="desafio"><img src="{{img:escorpiao}}" alt=""><b>Desafio</b><span class="num">R$ 100</span></button></div>
+        <div class="pedido t-stagger-line t-stagger-line--3">
+          <div class="valores" role="radiogroup" aria-label="Valor da mensagem"><button role="radio" aria-checked="false" data-v="5">R$ 5</button><button role="radio" aria-checked="false" data-v="10">R$ 10</button><button role="radio" aria-checked="true" data-v="20">R$ 20</button><button role="radio" aria-checked="false" data-v="50">R$ 50</button><button role="radio" aria-checked="false" data-v="100">R$ 100</button></div>
+          <p class="miudo" id="minimo" hidden>Valor mínimo. Você escolhe o resto no Rhyno.</p>
+          <div class="fecha"><a target="_blank" rel="noopener" class="botao cheio" id="mandar" href="#"><span aria-live="polite"></span></a></div>
+        </div>
+      </section>
+      <section class="painel t-stagger" id="p-videos" role="tabpanel" aria-labelledby="t-videos" hidden>
+        <div class="cab t-stagger-line"><h2>Últimos vídeos</h2></div>
+        <ul class="videos t-stagger-line t-stagger-line--2">
+          <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=e5sU8qx17wI"><span class="capa"><img src="{{img:v1}}" alt=""></span><span><span class="miudo">IRL</span><b>Comi escorpião, minhoca e crocodilo na Tailândia</b></span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lkhV1wQUuYA"><span class="capa"><img src="{{img:v2}}" alt=""></span><span><span class="miudo">IRL</span><b>De volta à Tailândia: reencontro emocionante</b></span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=V4tuXv8HcZw"><span class="capa"><img src="{{img:v3}}" alt=""></span><span><span class="miudo">Counter-Strike</span><b>FURIA campeã do Major: vivi a final na torcida</b></span></a></li>
+        </ul>
+        <div class="acoes t-stagger-line t-stagger-line--3"><a target="_blank" rel="noopener" class="botao leve" href="https://youtube.com/@sheviii2k">{{si:youtube}}Abrir o canal</a></div>
+      </section>
+      <section class="painel t-stagger" id="p-redes" role="tabpanel" aria-labelledby="t-redes" hidden>
+        <div class="cab t-stagger-line"><h2>Siga nas redes</h2></div>
+        <ul class="celas t-stagger-line t-stagger-line--2">
+          <li><a target="_blank" rel="noopener" href="https://instagram.com/sheviii2k">{{si:instagram}}<span><b>Instagram</b><span class="miudo">849 mil</span></span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://twitch.tv/sheviii2k">{{si:twitch}}<span><b>Twitch</b><span class="miudo">652 mil</span></span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://kick.com/sheviii2k">{{si:kick}}<span><b>Kick</b><span class="miudo">90 mil</span></span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://youtube.com/@sheviii2k">{{si:youtube}}<span><b>YouTube</b><span class="miudo">1,67 milhão</span></span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://tiktok.com/@sheviii2kk">{{si:tiktok}}<span><b>TikTok</b><span class="miudo">Cortes</span></span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://discord.gg/XUfV6pFj4y">{{si:discord}}<span><b>Discord</b><span class="miudo">Comunidade</span></span></a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><p class="miudo">Modelo de proposta, sem vínculo oficial com o sheviii2k. Números de 24/12/2026.</p></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar=$('.t-tabs'),pill=$('.t-tabs-pill'),tabs=$$('.t-tab');
+function moveTo(t,anima){
+  if(!anima)pill.style.transition='none';
+  pill.style.transform=`translate(${t.offsetLeft}px,${t.offsetTop}px)`;
+  pill.style.width=t.offsetWidth+'px';pill.style.height=t.offsetHeight+'px';
+  if(!anima){void pill.offsetWidth;pill.style.transition=''}
+}
+let aba='live',pecas={c:true,o:true};
+const skin=()=>(pecas.c?'c':'')+(pecas.o?'o':'')||'n';
+function vestir(){
+  $$('.personagem img').forEach(i=>{
+    const s=i.dataset.pose===aba&&i.dataset.skin===skin();
+    i.classList.toggle('ativa',s);
+  });
+  $$('.rosto img').forEach(i=>i.classList.toggle('ativa',i.dataset.skin===skin()));
+}
+$$('.equipa button').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.peca;pecas[p]=!pecas[p];b.setAttribute('aria-pressed',pecas[p]);
+  $('.personagem').classList.add('veste');vestir();
+});
+const ativa=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true');
+function escolher(id,anima=true){
+  tabs.forEach(t=>{const s=t.dataset.id===id;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1});
+  moveTo(ativa(),anima);
+  aba=id;$('.personagem').classList.remove('veste');vestir();
+  $$('.arena img').forEach(i=>i.classList.toggle('ativa',i.dataset.cena===id));
+  $$('.painel').forEach(p=>{const s=p.id==='p-'+id;p.hidden=!s;p.classList.remove('is-shown');if(s){void p.offsetHeight;p.classList.add('is-shown')}});
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>{if(t!==ativa()){escolher(t.dataset.id);history.replaceState(null,'','#'+t.dataset.id)}};
+  t.onkeydown=e=>{
+    const p={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(p){e.preventDefault();const n=tabs[(i+p+tabs.length)%tabs.length];n.click();n.focus()}
+  };
+});
+new ResizeObserver(()=>moveTo(ativa(),false)).observe(bar);
+const inicio=location.hash.slice(1);escolher(tabs.some(t=>t.dataset.id===inicio)?inicio:'live',false);
+
+const LOJA={mensagem:['Mandar mensagem de R$ ','donate'],video:['Escolher o vídeo','reacthon'],musica:['Escolher a música','musicthon'],susto:['Dar um susto nele','jumpscare'],desafio:['Lançar um desafio','challenges']};
+let item='mensagem',valor=20;
+function pedido(){
+  const [texto,rota]=LOJA[item],msg=item==='mensagem',b=$('#mandar');
+  b.firstElementChild.textContent=texto+(msg?valor:'');
+  b.href='https://rhyno.gg/sheviii2k/'+rota+(msg?'?target=message&amount='+valor:'');
+  $('.valores').hidden=!msg;$('#minimo').hidden=msg;
+  $('[data-item=mensagem] .num').textContent='R$ '+valor;
+}
+function radios(sel,muda){
+  const g=$$(sel),marca=b=>{g.forEach(x=>{const s=x===b;x.setAttribute('aria-checked',s);x.tabIndex=s?0:-1});muda(b);pedido()};
+  g.forEach((b,i)=>{
+    b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1;b.onclick=()=>marca(b);
+    b.onkeydown=e=>{const p={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(p){e.preventDefault();const n=g[(i+p+g.length)%g.length];marca(n);n.focus()}};
+  });
+}
+radios('.compra button',b=>item=b.dataset.item);radios('.valores button',b=>valor=+b.dataset.v);pedido();
+
+if(!calmo&&matchMedia('(hover:hover) and (min-width:1024px)').matches){
+  const cam=$$('[data-prof]');let q=0;
+  addEventListener('pointermove',e=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const x=e.clientX/innerWidth-.5;cam.forEach(c=>c.style.transform=`translateX(${x*c.dataset.prof}px)`)})});
+}
+</script>
+</body>
+</html>
