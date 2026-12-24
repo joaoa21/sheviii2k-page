@@ -51,9 +51,11 @@ p{text-wrap:pretty}
 .topo{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:var(--stack);max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:12px var(--gutter)}
 .vivo{display:flex;align-items:center;gap:var(--inline);min-height:44px;font-weight:600}
 .vivo i{width:9px;height:9px;border-radius:50%;background:var(--acento-alto)}
-.icones{display:flex;margin-right:-12px}
+.icones{display:flex;padding-inline:6px;clip-path:var(--chanfro);--corte:12px;background:var(--acento)}
 .icones a{width:44px;height:44px;display:grid;place-items:center;transition:color var(--tabs-dur) var(--tabs-ease)}
-.icones a:hover{color:var(--texto2)}
+.icones a{transition:background-color var(--tabs-dur) var(--tabs-ease)}
+.icones a:hover{background:var(--acento-alto)}
+.icones a:focus-visible{outline-offset:-5px;outline-color:#fff}
 
 /* PERSONAGEM */
 .palco{position:relative;height:calc(var(--larg)*.86 + 136px);margin-top:-36px;pointer-events:none}
@@ -162,7 +164,7 @@ h1{font-size:var(--t-nome);line-height:.76;letter-spacing:-.02em;margin-inline:-
 footer{margin-top:64px;border-top:1px solid var(--linha)}
 footer p{max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:24px var(--gutter) calc(32px + env(safe-area-inset-bottom));text-align:center;text-wrap:balance}
 
-@media(max-width:359px){.celas a{gap:8px}.videos a{grid-template-columns:112px 1fr}}
+@media(max-width:359px){.vivo{white-space:nowrap}.icones{padding-inline:2px}.icones a{width:40px}.celas a{gap:8px}.videos a{grid-template-columns:112px 1fr}}
 @media(min-width:600px) and (max-width:1023.98px){
   .corpo{max-width:688px}.palco{--larg:540px;height:calc(var(--larg)*.86 + 174px)}
   h1{font-size:12rem}.nome{margin-top:-150px}
