@@ -116,6 +116,14 @@ h1{font-size:var(--t-nome);line-height:.76;letter-spacing:-.02em;margin-inline:-
 .botao:active{transform:scale(.97)}
 .botao:focus-visible,.t-tab:focus-visible{outline-offset:-5px}
 .cheio{background:var(--acento);color:#fff}@media(hover:hover){.cheio:hover{background:var(--texto);color:var(--acento)}}
+.chute{position:relative}
+.chute canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chute svg{position:relative;width:23px;height:26px;overflow:visible;transform-origin:35% 100%}
+.chute .perna{transform-box:view-box;transform-origin:50% 50%}
+.chute .letras{position:relative;white-space:pre}
+.chute .letras i{display:inline-block;font-style:normal;white-space:pre}
+.chute.viva,.chute.viva:hover{background:var(--acento);color:#fff}
+.chute.viva .claro{color:var(--acento)}
 .leve{background:var(--sup2)}.leve:hover{background:#3a3a41}
 .botao[aria-disabled=true]{background:var(--sup2);color:var(--texto3);pointer-events:none}
 .meta{display:grid;gap:10px}
@@ -221,7 +229,7 @@ footer p{max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:
     <div class="paineis">
       <section class="painel t-stagger" id="p-live" role="tabpanel" aria-labelledby="t-live">
         <div class="cab t-stagger-line"><h2>Natal dos BR na Tailândia</h2><p class="apoio">Dia 10 da Mundothon, ao vivo agora na Kick</p></div>
-        <div class="acoes t-stagger-line t-stagger-line--2"><a target="_blank" rel="noopener" class="botao cheio" href="https://kick.com/sheviii2k">{{si:kick}}Assistir na Kick</a><a target="_blank" rel="noopener" class="botao leve" href="https://kick.com/sheviii2k/videos">Lives gravadas</a></div>
+        <div class="acoes t-stagger-line t-stagger-line--2"><a target="_blank" rel="noopener" class="botao cheio chute" aria-label="Assistir na Kick" href="https://kick.com/sheviii2k"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 8 9" fill="currentColor" aria-hidden="true"><path d="M0 0h3v2h1V1h1V0h3v3H7v1H6v1H4v2H3v2H0z"/><path class="perna" d="M3.5 4H6v1h1v1h1v3H5V8H4V7h-.5z"/></svg><span class="letras" aria-hidden="true">Assistir na Kick</span></a><a target="_blank" rel="noopener" class="botao leve" href="https://kick.com/sheviii2k/videos">Lives gravadas</a></div>
         <div class="meta t-stagger-line t-stagger-line--3"><div class="linha"><span>Meta da live</span><span class="num">R$ 2.233,93</span></div><div class="vida" role="img" aria-label="44% da meta de R$ 5.000"><b></b></div><div class="linha miudo"><span>44% completa</span><span>R$ 5.000</span></div></div>
       </section>
       <section class="painel t-stagger" id="p-salve" role="tabpanel" aria-labelledby="t-salve" hidden>
@@ -315,6 +323,63 @@ function radios(sel,muda){
   });
 }
 radios('.compra button',b=>item=b.dataset.item);radios('.valores button',b=>valor=+b.dataset.v);pedido();
+
+// O K da Kick chuta o texto e o branco se espalha em blocos a partir do impacto.
+function chute(b){
+  const tela=b.querySelector('canvas'),c=tela.getContext('2d'),k=b.querySelector('svg'),perna=b.querySelector('.perna'),txt=b.querySelector('.letras');
+  const L=[...txt.textContent].map(x=>{const i=document.createElement('i');i.textContent=x;return i});
+  txt.replaceChildren(...L);b.classList.add('viva');
+  const BLOCO=8,IMPACTO=80,branco=getComputedStyle(b).getPropertyValue('--texto').trim();
+  let W=0,H=0,cel=[],alvos=[],px=0,py=0,p=0,meta=0,faiscas=[],quadro=0,antes=0,espera=0,chutando=0;
+  function medir(){
+    W=b.offsetWidth;H=b.offsetHeight;if(!W)return;
+    const d=Math.min(devicePixelRatio||1,2);tela.width=W*d;tela.height=H*d;c.setTransform(d,0,0,d,0,0);
+    px=txt.offsetLeft-3;py=H/2;
+    const longe=Math.max(px,W-px)+BLOCO,lim=x=>Math.min(x/longe,1)*.78;
+    cel=[];
+    for(let y=0;y<H;y+=BLOCO)for(let x=0;x<W;x+=BLOCO)cel.push([x,y,lim(Math.hypot(x+4-px,y+4-py))+Math.random()*.1]);
+    alvos=[[k,lim(px-k.getBoundingClientRect().left+b.getBoundingClientRect().left-9)+.1],...L.map(l=>[l,lim(txt.offsetLeft+l.offsetLeft+l.offsetWidth/2-px)+.1])];
+    pintar();
+  }
+  function pintar(){
+    c.clearRect(0,0,W,H);c.fillStyle=branco;
+    for(const [x,y,l] of cel){const s=Math.min(Math.max((p-l)/.12,0),1)*BLOCO;if(s)c.fillRect(x+(BLOCO-s)/2,y+(BLOCO-s)/2,s+(s===BLOCO?.5:0),s+(s===BLOCO?.5:0))}
+    for(const f of faiscas)c.fillRect(f.x,f.y,f.s,f.s);
+    for(const [e,l] of alvos)e.classList.toggle('claro',p>l);
+  }
+  function passo(t){
+    const dt=Math.min(t-antes,40);antes=t;
+    p=meta>p?Math.min(p+dt/240,meta):Math.max(p-dt/200,meta);
+    faiscas=faiscas.filter(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=.0009*dt;f.s-=.006*dt;return f.s>.4});
+    pintar();quadro=p!==meta||faiscas.length?requestAnimationFrame(passo):0;
+  }
+  const rodar=()=>{if(!quadro){antes=performance.now();quadro=requestAnimationFrame(passo)}};
+  function chutar(pinta){
+    clearTimeout(espera);
+    if(!chutando){
+      chutando=1;
+      const o={duration:380,easing:'linear'};
+      k.animate([{transform:'none',easing:'ease-out'},{transform:'translateX(-5px) rotate(-14deg)',offset:.09,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translateX(4px) rotate(-9deg)',offset:.21},{transform:'translateX(4px) rotate(-9deg)',offset:.36,easing:'ease-in-out'},{transform:'translateX(-1px) rotate(4deg)',offset:.7},{transform:'none'}],o).onfinish=()=>chutando=0;
+      perna.animate([{transform:'none',easing:'ease-out'},{transform:'rotate(38deg)',offset:.09,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'rotate(-66deg) scale(1.35)',offset:.21},{transform:'rotate(-60deg) scale(1.25)',offset:.36,easing:'ease-in-out'},{transform:'rotate(6deg)',offset:.72},{transform:'none'}],o);
+      L.forEach((l,i)=>{const f=Math.max(1-i*.045,.3),g=i%2?1:-1;l.animate([{transform:'none',easing:'cubic-bezier(.1,.7,.3,1)'},{transform:`translate(${7*f}px,${-9*f}px) rotate(${g*16*f}deg)`,offset:.3,easing:'ease-in'},{transform:`translate(${2*f}px,${2*f}px) rotate(${-g*5*f}deg)`,offset:.65},{transform:'none'}],{duration:300,delay:IMPACTO+i*8})});
+      setTimeout(()=>{
+        for(let i=0;i<14;i++){const a=(Math.random()-.5)*2,v=.08+Math.random()*.2;faiscas.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.05,s:3+Math.random()*3})}
+        rodar();
+      },IMPACTO);
+    }
+    if(pinta)espera=setTimeout(()=>{meta=1;rodar()},p?0:IMPACTO);
+  }
+  function soltar(){clearTimeout(espera);meta=0;rodar()}
+  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')chutar(true)});
+  b.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!b.matches(':focus-visible'))soltar()});
+  b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){chutar(true);setTimeout(soltar,1300)}});
+  b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))chutar(true)});
+  b.addEventListener('blur',()=>{if(!b.matches(':hover'))soltar()});
+  new ResizeObserver(medir).observe(b);document.fonts.ready.then(medir);
+  // Um chute de apresentação na primeira vez que o botão aparece inteiro.
+  const olho=new IntersectionObserver(v=>{if(v[0].isIntersecting){olho.disconnect();setTimeout(()=>{if(!p)chutar(false)},900)}},{threshold:.9});olho.observe(b);
+}
+if(!calmo)chute($('.chute'));
 
 if(!calmo&&matchMedia('(hover:hover) and (min-width:1024px)').matches){
   const cam=$$('[data-prof]');let q=0;
