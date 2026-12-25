@@ -140,6 +140,8 @@ h1{font-size:var(--t-nome);line-height:.76;letter-spacing:-.02em;margin-inline:-
 .leve.viva,.leve.viva:hover{background:var(--sup2);color:var(--texto)}
 .leve.viva .claro{color:var(--fundo)}
 .cheio.viva .claro,.leve.viva svg.claro{color:var(--acento)}
+#mandar{padding-inline:12px}#mandar svg{width:22px;height:17px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .chute svg{width:23px;height:26px;transform-origin:35% 100%}
 .chute .perna{transform-box:view-box;transform-origin:50% 50%}
 [data-fita="-1"] svg{width:22px;height:17px}
@@ -165,14 +167,21 @@ h1{font-size:var(--t-nome);line-height:.76;letter-spacing:-.02em;margin-inline:-
 .compra button:focus-visible,.valores button:focus-visible{outline-offset:-3px}
 .valores{display:flex;gap:6px}
 .valores button{flex:1 1 auto;padding-inline:4px;white-space:nowrap;font-size:var(--t-menor);min-height:46px;clip-path:var(--chanfro);--corte:8px;background:var(--sup2);font-weight:600;font-variant-numeric:tabular-nums;transition:background-color var(--tabs-dur) var(--tabs-ease)}
-.valores button:hover{background:#3a3a41}
+.valores button:not(.viva):hover{background:#3a3a41}
 .valores button[aria-checked=true]{background:var(--texto);color:var(--fundo)}
+.valores .viva,.valores .viva:hover{background:var(--sup2)}
+.valores .viva[aria-checked=true]{background:var(--texto)}
+.valores .viva .claro{color:var(--fundo)}
 .fecha .botao{width:100%}
 .pedido{display:grid;gap:var(--tight)}
 .celas{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--linha)}
-.celas a{display:flex;align-items:center;gap:var(--tight);min-height:64px;padding-block:12px;border-bottom:1px solid var(--linha);transition:background-color var(--tabs-dur) var(--tabs-ease)}
-.celas li:nth-child(even) a{padding-left:16px;border-left:1px solid var(--linha)}
-.celas a:hover{background:var(--sup)}
+.celas li{border-bottom:1px solid var(--linha)}
+.celas li:nth-child(even){border-left:1px solid var(--linha)}
+.celas a{display:flex;align-items:center;gap:var(--tight);min-height:64px;padding:12px 0 12px 16px;transition:background-color var(--tabs-dur) var(--tabs-ease)}
+.celas li:nth-child(odd) a{margin-left:-16px}
+.celas a:not(.viva):hover{background:var(--sup)}
+.celas canvas{clip-path:var(--chanfro);--corte:12px}
+.celas .viva i.claro{color:var(--fundo)}.celas .viva .miudo i.claro{color:#5b5b61}.celas .viva svg.claro{color:var(--acento)}
 .celas b{display:block;font-weight:600;line-height:1.3}
 .celas .miudo{display:block;line-height:1.3}
 
@@ -189,7 +198,7 @@ h1{font-size:var(--t-nome);line-height:.76;letter-spacing:-.02em;margin-inline:-
 footer{margin-top:64px;border-top:1px solid var(--linha)}
 footer p{max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:24px var(--gutter) calc(32px + env(safe-area-inset-bottom));text-align:center;text-wrap:balance}
 
-@media(max-width:359px){.vivo{white-space:nowrap}.icones a{width:41px}.celas a{gap:8px}.videos a{grid-template-columns:112px 1fr}}
+@media(max-width:359px){.vivo{white-space:nowrap}.icones a{width:41px}.celas a{gap:8px}#mandar{padding-inline:8px;gap:8px}.videos a{grid-template-columns:112px 1fr}}
 @media(min-width:600px) and (max-width:1023.98px){
   .corpo{max-width:688px}.palco{--larg:540px;height:calc(var(--larg)*.86 + 174px)}
   h1{font-size:12rem}.nome{margin-top:-150px}
@@ -254,9 +263,9 @@ footer p{max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:
         <div class="cab t-stagger-line"><h2>Apareça na live</h2></div>
         <div class="compra t-stagger-line t-stagger-line--2" role="radiogroup" aria-label="O que mandar"><button role="radio" aria-checked="true" data-item="mensagem"><img src="{{img:megafone}}" alt=""><b>Mensagem</b><span class="num">R$ 20</span></button><button role="radio" aria-checked="false" data-item="video"><img src="{{img:tv}}" alt=""><b>Vídeo</b><span class="num">R$ 2</span></button><button role="radio" aria-checked="false" data-item="musica"><img src="{{img:radio}}" alt=""><b>Música</b><span class="num">R$ 3</span></button><button role="radio" aria-checked="false" data-item="susto"><img src="{{img:susto}}" alt=""><b>Susto</b><span class="num">R$ 5</span></button><button role="radio" aria-checked="false" data-item="desafio"><img src="{{img:escorpiao}}" alt=""><b>Desafio</b><span class="num">R$ 100</span></button></div>
         <div class="pedido t-stagger-line t-stagger-line--3">
-          <div class="valores" role="radiogroup" aria-label="Valor da mensagem"><button role="radio" aria-checked="false" data-v="5">R$ 5</button><button role="radio" aria-checked="false" data-v="10">R$ 10</button><button role="radio" aria-checked="true" data-v="20">R$ 20</button><button role="radio" aria-checked="false" data-v="50">R$ 50</button><button role="radio" aria-checked="false" data-v="100">R$ 100</button></div>
+          <div class="valores" role="radiogroup" aria-label="Valor da mensagem"><button role="radio" aria-checked="false" data-v="5" class="blocos" aria-label="R$ 5"><canvas aria-hidden="true"></canvas><span class="letras" aria-hidden="true">R$ 5</span></button><button role="radio" aria-checked="false" data-v="10" class="blocos" aria-label="R$ 10"><canvas aria-hidden="true"></canvas><span class="letras" aria-hidden="true">R$ 10</span></button><button role="radio" aria-checked="true" data-v="20" class="blocos" aria-label="R$ 20"><canvas aria-hidden="true"></canvas><span class="letras" aria-hidden="true">R$ 20</span></button><button role="radio" aria-checked="false" data-v="50" class="blocos" aria-label="R$ 50"><canvas aria-hidden="true"></canvas><span class="letras" aria-hidden="true">R$ 50</span></button><button role="radio" aria-checked="false" data-v="100" class="blocos" aria-label="R$ 100"><canvas aria-hidden="true"></canvas><span class="letras" aria-hidden="true">R$ 100</span></button></div>
           <p class="miudo" id="minimo" hidden>Valor mínimo. Você escolhe o resto no Rhyno.</p>
-          <div class="fecha"><a target="_blank" rel="noopener" class="botao cheio" id="mandar" href="#"><span aria-live="polite"></span></a></div>
+          <div class="fecha"><a target="_blank" rel="noopener" class="botao cheio blocos" id="mandar" href="#"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 9 7" fill="currentColor" aria-hidden="true"><path d="M0 0h2v1h2v1h3v1h2v1H7v1H4v1H2v1H0V5h1V4h3V3H1V2H0z"/></svg><span class="letras" aria-hidden="true"></span></a><p class="so-leitor" id="aviso" aria-live="polite"></p></div>
         </div>
       </section>
       <section class="painel t-stagger" id="p-videos" role="tabpanel" aria-labelledby="t-videos" hidden>
@@ -271,12 +280,12 @@ footer p{max-width:calc(var(--container) + 2*var(--gutter));margin:auto;padding:
       <section class="painel t-stagger" id="p-redes" role="tabpanel" aria-labelledby="t-redes" hidden>
         <div class="cab t-stagger-line"><h2>Siga nas redes</h2></div>
         <ul class="celas t-stagger-line t-stagger-line--2">
-          <li><a target="_blank" rel="noopener" href="https://instagram.com/sheviii2k">{{si:instagram}}<span><b>Instagram</b><span class="miudo">849 mil</span></span></a></li>
-          <li><a target="_blank" rel="noopener" href="https://twitch.tv/sheviii2k">{{si:twitch}}<span><b>Twitch</b><span class="miudo">652 mil</span></span></a></li>
-          <li><a target="_blank" rel="noopener" href="https://kick.com/sheviii2k">{{si:kick}}<span><b>Kick</b><span class="miudo">90 mil</span></span></a></li>
-          <li><a target="_blank" rel="noopener" href="https://youtube.com/@sheviii2k">{{si:youtube}}<span><b>YouTube</b><span class="miudo">1,67 milhão</span></span></a></li>
-          <li><a target="_blank" rel="noopener" href="https://tiktok.com/@sheviii2kk">{{si:tiktok}}<span><b>TikTok</b><span class="miudo">Cortes</span></span></a></li>
-          <li><a target="_blank" rel="noopener" href="https://discord.gg/XUfV6pFj4y">{{si:discord}}<span><b>Discord</b><span class="miudo">Comunidade</span></span></a></li>
+          <li><a class="blocos" data-fita="1" aria-label="Instagram, 849 mil" target="_blank" rel="noopener" href="https://instagram.com/sheviii2k"><canvas aria-hidden="true"></canvas>{{si:instagram}}<span aria-hidden="true"><b class="letras">Instagram</b><span class="miudo letras">849 mil</span></span></a></li>
+          <li><a class="blocos" data-fita="1" aria-label="Twitch, 652 mil" target="_blank" rel="noopener" href="https://twitch.tv/sheviii2k"><canvas aria-hidden="true"></canvas>{{si:twitch}}<span aria-hidden="true"><b class="letras">Twitch</b><span class="miudo letras">652 mil</span></span></a></li>
+          <li><a class="blocos" data-fita="1" aria-label="Kick, 90 mil" target="_blank" rel="noopener" href="https://kick.com/sheviii2k"><canvas aria-hidden="true"></canvas>{{si:kick}}<span aria-hidden="true"><b class="letras">Kick</b><span class="miudo letras">90 mil</span></span></a></li>
+          <li><a class="blocos" data-fita="1" aria-label="YouTube, 1,67 milhão" target="_blank" rel="noopener" href="https://youtube.com/@sheviii2k"><canvas aria-hidden="true"></canvas>{{si:youtube}}<span aria-hidden="true"><b class="letras">YouTube</b><span class="miudo letras">1,67 milhão</span></span></a></li>
+          <li><a class="blocos" data-fita="1" aria-label="TikTok, Cortes" target="_blank" rel="noopener" href="https://tiktok.com/@sheviii2kk"><canvas aria-hidden="true"></canvas>{{si:tiktok}}<span aria-hidden="true"><b class="letras">TikTok</b><span class="miudo letras">Cortes</span></span></a></li>
+          <li><a class="blocos" data-fita="1" aria-label="Discord, Comunidade" target="_blank" rel="noopener" href="https://discord.gg/XUfV6pFj4y"><canvas aria-hidden="true"></canvas>{{si:discord}}<span aria-hidden="true"><b class="letras">Discord</b><span class="miudo letras">Comunidade</span></span></a></li>
         </ul>
       </section>
     </div>
@@ -325,10 +334,10 @@ new ResizeObserver(()=>moveTo(ativa(),false)).observe(bar);
 const inicio=location.hash.slice(1);escolher(tabs.some(t=>t.dataset.id===inicio)?inicio:'live',false);
 
 const LOJA={mensagem:['Mandar mensagem de R$ ','donate'],video:['Escolher o vídeo','reacthon'],musica:['Escolher a música','musicthon'],susto:['Dar um susto nele','jumpscare'],desafio:['Lançar um desafio','challenges']};
-let item='mensagem',valor=20;
+let item='mensagem',valor=20,escrever=t=>$('#mandar .letras').textContent=t;
 function pedido(){
   const [texto,rota]=LOJA[item],msg=item==='mensagem',b=$('#mandar');
-  b.firstElementChild.textContent=texto+(msg?valor:'');
+  const frase=texto+(msg?valor:'');escrever(frase);b.setAttribute('aria-label',frase);$('#aviso').textContent=frase;
   b.href='https://rhyno.gg/sheviii2k/'+rota+(msg?'?target=message&amount='+valor:'');
   $('.valores').hidden=!msg;$('#minimo').hidden=msg;
   $('[data-item=mensagem] .num').textContent='R$ '+valor;
@@ -344,28 +353,31 @@ radios('.compra button',b=>item=b.dataset.item);radios('.valores button',b=>valo
 
 // Botões que mudam de cor em blocos. "limiar" diz, de 0 a 1, quando a onda chega em cada ponto.
 function blocos(b,limiar,agir,atraso){
-  const BLOCO=8,tela=b.querySelector('canvas'),c=tela.getContext('2d'),icone=b.querySelector('svg'),txt=b.querySelector('.letras');
-  const letras=[...txt.textContent].map(x=>{const i=document.createElement('i');i.textContent=x;return i});
-  txt.replaceChildren(...letras);b.classList.add('viva');
+  const BLOCO=8,tela=b.querySelector('canvas'),c=tela.getContext('2d'),icone=b.querySelector('svg'),[txt,...linhas]=b.querySelectorAll('.letras');
+  const letras=[];
+  const partir=(e,t)=>{e.replaceChildren(...[...t].map(x=>{const i=document.createElement('i');i.textContent=x;return i}));return e.children};
+  const separar=t=>letras.splice(0,letras.length,...partir(txt,t),...linhas.flatMap(e=>[...partir(e,e.textContent)]));
+  separar(txt.textContent);b.classList.add('viva');
   const estilo=getComputedStyle(b),branco=estilo.getPropertyValue('--texto').trim(),vermelho=estilo.getPropertyValue('--acento').trim();
   let W=0,H=0,cel=[],alvos=[],lim=()=>1,p=0,meta=0,faiscas=[],quadro=0,antes=0,espera=0;
-  const peca={icone,txt,letras,faisca:(x,y,vx,vy,s)=>faiscas.push({x,y,vx,vy,s}),rodar};
+  const peca={icone,txt,letras,faisca:(x,y,vx,vy,s,cor)=>faiscas.push({x,y,vx,vy,s,cor}),rodar};
   function medir(){
     W=b.offsetWidth;H=b.offsetHeight;if(!W)return;
     const d=Math.min(devicePixelRatio||1,2);tela.width=W*d;tela.height=H*d;c.setTransform(d,0,0,d,0,0);
     lim=limiar(W,H,txt);cel=[];
     for(let y=0;y<H;y+=BLOCO)for(let x=0;x<W;x+=BLOCO)cel.push([x,y,Math.min(lim(x+4,y+4)+Math.random()*.1,.88)]);
-    alvos=[[icone,lim(txt.offsetLeft-20,H/2)+.1],...letras.map(l=>[l,lim(txt.offsetLeft+l.offsetLeft+l.offsetWidth/2,H/2)+.1])];
+    alvos=letras.map(l=>{const e=l.parentNode;return [l,lim(e.offsetLeft+l.offsetLeft+l.offsetWidth/2,Math.min(e.offsetTop+e.offsetHeight/2,H-1))+.1]});
     pintar();
   }
   function pintar(){
     c.clearRect(0,0,W,H);c.fillStyle=branco;
     for(const [x,y,l] of cel){const s=Math.min(Math.max((p-l)/.12,0),1)*BLOCO;if(s)c.fillRect(x+(BLOCO-s)/2,y+(BLOCO-s)/2,s+(s===BLOCO?.5:0),s+(s===BLOCO?.5:0))}
-    for(const f of faiscas){c.fillStyle=p>lim(f.x,Math.min(Math.max(f.y,0),H-1))+.1?vermelho:branco;c.fillRect(f.x,f.y,f.s,f.s)}
+    for(const f of faiscas){c.fillStyle=f.cor||(p>lim(f.x,Math.min(Math.max(f.y,0),H-1))+.1?vermelho:branco);c.fillRect(f.x,f.y,f.s,f.s)}
     for(const [e,l] of alvos)e.classList.toggle('claro',p>l);
+    if(icone){const r=icone.getBoundingClientRect(),x=r.left+r.width/2-b.getBoundingClientRect().left;icone.classList.toggle('claro',p>lim(Math.min(Math.max(x,0),W),H/2)+.1)}
   }
   function passo(t){
-    const dt=Math.min(t-antes,40);antes=t;
+    const dt=Math.min(Math.max(t-antes,0),120);antes=t;
     p=meta>p?Math.min(p+dt/240,meta):Math.max(p-dt/200,meta);
     faiscas=faiscas.filter(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=.0006*dt;f.s-=.008*dt;return f.s>.6});
     pintar();quadro=p!==meta||faiscas.length?requestAnimationFrame(passo):0;
@@ -376,10 +388,11 @@ function blocos(b,limiar,agir,atraso){
   b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')entrar()});
   b.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!b.matches(':focus-visible'))sair()});
   b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){entrar();setTimeout(sair,1300)}});
+  b.addEventListener('pointercancel',sair);
   b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))entrar()});
   b.addEventListener('blur',()=>{if(!b.matches(':hover'))sair()});
   new ResizeObserver(medir).observe(b);document.fonts.ready.then(medir);
-  return {demonstrar(){if(!p&&!meta)agir(peca)}};
+  return {demonstrar(){if(!p&&!meta)agir(peca)},escrever(t){separar(t);medir()}};
 }
 const livre=e=>!e.getAnimations().some(a=>a.id==='gesto');
 
@@ -416,11 +429,41 @@ function fita(b){
       salto(icone,3,0,330);
       [...icone.children].reverse().forEach((s,i)=>s.animate([{transform:'none'},{transform:'translateX(-2.5px)',offset:.4},{transform:'none'}],{duration:220,delay:i*70,easing:'ease-out'}));
     }else icone.animate([{transform:'none',easing:'ease-out'},{transform:'scale(.78)',offset:.2,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translateX(3px) scale(1.22)',offset:.55,easing:'ease-in-out'},{transform:'none'}],{duration:330,id:'gesto'});
-    letras.forEach((l,i)=>salto(l,7,(lado>0?i:letras.length-1-i)*9,260));
+    letras.forEach(l=>{const g=[...l.parentNode.children],i=g.indexOf(l);salto(l,7,(lado>0?i:g.length-1-i)*9,260)});
   };
   blocos(b,faixas,correr,0);
 }
-if(!calmo){chute($('.chute'));$$('[data-fita]').forEach(fita)}
+
+// O aviãozinho sai pela direita puxando o branco e volta pela esquerda.
+function aviao(b){
+  const onda=W=>(x,y)=>x/W*.7+Math.abs(y/52-.5)*.14;
+  const voar=({icone,letras,txt,faisca,rodar})=>{
+    if(!livre(icone))return;
+    const x0=txt.offsetLeft-28,W=b.offsetWidth,ida=W-x0+30,volta=-x0-40;
+    icone.animate([{transform:'none',easing:'ease-out'},{transform:'translateX(-7px) rotate(8deg)',offset:.1,easing:'cubic-bezier(.35,.1,.8,.8)'},{transform:`translate(${ida}px,-9px) rotate(-9deg)`,offset:.48,easing:'step-end'},{transform:`translate(${volta}px,7px) rotate(-7deg)`,offset:.5,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translateX(4px)',offset:.86,easing:'ease-in-out'},{transform:'none'}],{duration:560,id:'gesto'});
+    letras.forEach((l,i)=>l.animate([{transform:'none',easing:'ease-out'},{transform:'translate(3px,5px) skewX(-12deg)',offset:.35,easing:'ease-in-out'},{transform:'translateY(-2px)',offset:.72},{transform:'none'}],{duration:260,delay:90+i*6}));
+    for(let i=0;i<9;i++)setTimeout(()=>{
+      const q=i/8;
+      for(let k=0;k<2;k++)faisca(x0+ida*q*q,b.offsetHeight/2-6*q+(Math.random()-.5)*12,-.05-Math.random()*.1,(Math.random()-.6)*.12,3+Math.random()*3);
+      rodar();
+    },75+i*22);
+  };
+  escrever=blocos(b,onda,voar,110).escrever;
+}
+
+// O branco sobe como dinheiro enchendo e pulam moedas: quanto maior o valor, mais moedas.
+function moedas(b){
+  const forca={5:.25,10:.4,20:.55,50:.78,100:1}[b.dataset.v],OURO=['#e2a33b','#f2c261'];
+  const subir=(W,H)=>{const col=Array.from({length:Math.ceil(W/8)+1},()=>Math.random()*.24);return (x,y)=>(1-y/H)*.52+col[Math.floor(x/8)]};
+  const pular=({letras,faisca,rodar})=>{
+    if(!livre(letras[0]))return;
+    letras.forEach((l,i)=>l.animate([{transform:'none',easing:'cubic-bezier(.2,.8,.3,1)'},{transform:`translateY(${-4-7*forca}px) rotate(${(i%2?1:-1)*(3+9*forca)}deg)`,offset:.35,easing:'ease-in'},{transform:'translateY(2px)',offset:.72},{transform:'none'}],{duration:300,delay:i*18,id:'gesto'}));
+    const W=b.offsetWidth,H=b.offsetHeight;
+    for(let i=0;i<Math.round(4+22*forca);i++)setTimeout(()=>{faisca(W*(.12+Math.random()*.76),H-2,(Math.random()-.5)*.1,-.12-Math.random()*(.08+.1*forca),4+Math.random()*3,OURO[i%2]);rodar()},i*(8+4*forca));
+  };
+  blocos(b,subir,pular,30);
+}
+if(!calmo){chute($('.chute'));$$('[data-fita]').forEach(fita);aviao($('#mandar'));$$('.valores button').forEach(moedas)}
 
 // Cards de seleção: a cor entra em blocos por onde o mouse chegou, o rosto acompanha o ponteiro e a lente brilha.
 function carta(t){
@@ -467,7 +510,7 @@ function carta(t){
     t.style.setProperty('--dx',dx.toFixed(3));
   }
   function passo(a){
-    const dt=Math.min(a-antes,40);antes=a;
+    const dt=Math.min(Math.max(a-antes,0),120);antes=a;
     p=meta>p?Math.min(p+dt/260,meta):Math.max(p-dt/200,meta);
     if(p>.45&&meta)brilho=Math.min(brilho+dt/420,1);
     dx+=(alvo-dx)*Math.min(dt/70,1);if(Math.abs(alvo-dx)<.004)dx=alvo;
